@@ -17,6 +17,18 @@ import 'package:dineflow/core/services/notification/fcm_token_manager.dart'
     as _i840;
 import 'package:dineflow/core/services/real_time/real_time_service.dart'
     as _i1052;
+import 'package:dineflow/features/assistant/data/data_source/assistant_remote_data_source_impl.dart'
+    as _i577;
+import 'package:dineflow/features/assistant/data/data_source/assistant_remote_data_source_interface.dart'
+    as _i31;
+import 'package:dineflow/features/assistant/data/repo/assistant_repository_impl.dart'
+    as _i172;
+import 'package:dineflow/features/assistant/domain/repo/assistant_repository_interface.dart'
+    as _i953;
+import 'package:dineflow/features/assistant/domain/usecase/send_assistant_message_usecase.dart'
+    as _i51;
+import 'package:dineflow/features/assistant/presentation/view_model/cubit/assistant_cubit.dart'
+    as _i876;
 import 'package:dineflow/features/auth/data/data_source/auth_remote_data_source_impl.dart'
     as _i784;
 import 'package:dineflow/features/auth/data/data_source/auth_remote_data_source_interface.dart'
@@ -239,6 +251,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i944.MenuRemoteDataSource>(
       () => _i853.MenuRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i31.AssistantRemoteDataSource>(
+      () => _i577.AssistantRemoteDataSourceImpl(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i89.OrderRealtimeDataSource>(
       () => _i89.OrderRealtimeDataSource(gh<_i1052.RealTimeService>()),
     );
@@ -260,11 +275,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i146.OrderRemoteDataSource>(
       () => _i240.OrderRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
-    gh.lazySingleton<_i692.CartRemoteDataSource>(
-      () => _i991.CartRemoteDataSourceImpl(gh<_i361.Dio>()),
-    );
     gh.lazySingleton<_i213.PendingOrderLocalDataSource>(
       () => _i404.PendingOrderLocalDataSourceImpl(gh<_i169.DineFlowDatabase>()),
+    );
+    gh.lazySingleton<_i692.CartRemoteDataSource>(
+      () => _i991.CartRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i1012.MenuRepositoryInterface>(
       () => _i591.MenuRepositoryImpl(gh<_i944.MenuRemoteDataSource>()),
@@ -284,8 +299,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i752.ProfileRemoteDataSourceInterface>(),
       ),
     );
+    gh.lazySingleton<_i953.AssistantRepositoryInterface>(
+      () => _i172.AssistantRepositoryImpl(gh<_i31.AssistantRemoteDataSource>()),
+    );
     gh.factory<_i738.WaiterRepository>(
       () => _i120.WaiterRepositoryImpl(gh<_i463.WaiterDataSource>()),
+    );
+    gh.lazySingleton<_i51.SendAssistantMessageUseCase>(
+      () => _i51.SendAssistantMessageUseCase(
+        gh<_i953.AssistantRepositoryInterface>(),
+      ),
     );
     gh.lazySingleton<_i589.AddToCartUseCase>(
       () => _i589.AddToCartUseCase(gh<_i652.CartRepositoryInterface>()),
@@ -477,6 +500,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i300.GetOrderByIdUseCase>(),
         gh<_i817.UpdateOrderStatusUseCase>(),
       ),
+    );
+    gh.factory<_i876.AssistantCubit>(
+      () => _i876.AssistantCubit(gh<_i51.SendAssistantMessageUseCase>()),
     );
     gh.lazySingleton<_i394.CreateOrderUseCase>(
       () => _i394.CreateOrderUseCase(

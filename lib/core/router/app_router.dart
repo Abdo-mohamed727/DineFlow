@@ -21,6 +21,8 @@ import 'package:dineflow/features/menu/presentation/view/screens/menu_view.dart'
 import 'package:dineflow/features/menu/presentation/view/screens/product_details_view.dart';
 
 import 'package:dineflow/features/menu/presentation/view/screens/search_view.dart';
+import 'package:dineflow/features/assistant/presentation/view/screens/assistant_screen.dart';
+import 'package:dineflow/features/assistant/presentation/view_model/cubit/assistant_cubit.dart';
 
 import 'package:dineflow/features/profile/presintation/view/screens/edit_profile_view.dart';
 
@@ -297,7 +299,21 @@ GoRouter createRouter({required RouterNotifier notifier}) {
             ],
           ),
 
-          // Branch 1: Orders
+          // Branch 1: AI assistant
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '${AppPaths.customerShell}/${AppPaths.customerAssistant}',
+                name: AppRoutes.customerAssistant,
+                builder: (context, state) => BlocProvider(
+                  create: (_) => sl<AssistantCubit>(),
+                  child: const AssistantScreen(),
+                ),
+              ),
+            ],
+          ),
+
+          // Branch 2: Orders
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -375,7 +391,7 @@ GoRouter createRouter({required RouterNotifier notifier}) {
             ],
           ),
 
-          // Branch 2: Cart
+          // Branch 3: Cart
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -392,7 +408,7 @@ GoRouter createRouter({required RouterNotifier notifier}) {
             ],
           ),
 
-          // Branch 3: Notifications
+          // Branch 4: Notifications
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -410,7 +426,7 @@ GoRouter createRouter({required RouterNotifier notifier}) {
             ],
           ),
 
-          // Branch 4: Profile
+          // Branch 5: Profile
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -771,10 +787,14 @@ class _CustomerShellState extends State<_CustomerShell> {
               items: [
                 const FloatingNavItem(
                   icon: Icons.restaurant_menu_outlined,
-
                   selectedIcon: Icons.restaurant_menu,
-
                   label: 'Home',
+                ),
+
+                const FloatingNavItem(
+                  icon: Icons.auto_awesome_outlined,
+                  selectedIcon: Icons.auto_awesome,
+                  label: 'Assistant',
                 ),
 
                 const FloatingNavItem(

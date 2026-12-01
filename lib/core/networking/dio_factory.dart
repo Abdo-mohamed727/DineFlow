@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 final _dio = Dio();
 
 Dio getdio() {
-  const duration = Duration(seconds: 30);
+  const duration = Duration(seconds: 120);
 
   _dio.options = BaseOptions(
     baseUrl: ApiConstants.baseUrl,

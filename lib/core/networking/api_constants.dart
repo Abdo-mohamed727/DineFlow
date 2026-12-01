@@ -20,6 +20,9 @@ abstract class ApiConstants {
   static const String profile = '/api/users/me';
   static const String profileImage = '/api/users/me/profile-image';
 
+  // Assistant Endpoint
+  static const String assistant = '/api/assistant';
+
   // Cart Endpoints
   static const String cart = '/api/cart';
   static const String cartItems = '/api/cart/items';
